@@ -25,6 +25,14 @@ export interface EventSpeaker {
   role: string;
 }
 
+export interface AgendaSlot {
+  /** As printed on the programme, e.g. "2:00 - 2:15 PM". */
+  time: string;
+  title: string;
+  /** The one-line description under the title; optional. */
+  note?: string;
+}
+
 export interface PdcEvent {
   id: string;
   /** ISO date, used for sorting and for the <time> element. */
@@ -43,10 +51,26 @@ export interface PdcEvent {
   summary: string;
   /** Full paragraph, for the detail page. */
   description: string;
+  /** Short venue name, used in list rows. */
   venue: string;
   founders: EventSpeaker[];
   speakers: EventSpeaker[];
   photos: EventPhoto[];
+
+  /* ---- optional, only set where the event has them ---- */
+
+  /** Strapline printed on the poster. */
+  tagline?: string;
+  /** e.g. "Beyond the Code: Learn, Build, Connect". */
+  theme?: string;
+  /** e.g. "2:00 PM - 6:00 PM". */
+  timeLabel?: string;
+  /** Full street address, shown under the venue on the detail page. */
+  address?: string;
+  /** External registration form. Only offered while the event is upcoming. */
+  registrationUrl?: string;
+  agenda?: AgendaSlot[];
+  poster?: EventPhoto;
 }
 
 const SESSION_1_PHOTOS: EventPhoto[] = [
@@ -139,8 +163,80 @@ const SESSION_1: PdcEvent = {
   photos: SESSION_1_PHOTOS,
 };
 
+const SESSION_2: PdcEvent = {
+  id: '2',
+  date: '2026-10-31',
+  dateLabel: '31 October 2026',
+  day: '31',
+  month: 'Oct',
+  year: 2026,
+  title: 'Second Conference 2026',
+  tagline: 'Connecting Minds. Sharing Ideas. Advancing Pharma Data Science.',
+  theme: 'Beyond the Code: Learn, Build, Connect',
+  timeLabel: '2:00 PM - 6:00 PM',
+  summary:
+    'A half-day conference on pharma, data and data science, with lightning talks, a keynote, a panel discussion and open networking.',
+  description:
+    'The second PharmaDS Collective conference brings the community together in Hyderabad for an afternoon of ' +
+    'talks and conversation under the theme "Beyond the Code: Learn, Build, Connect". The programme runs from ' +
+    'TED-style lightning talks and a keynote through to a cross-industry session, a panel discussion and the ' +
+    'roadmap for the collective, closing with an open networking session.',
+  venue: 'DestinMe HY Nine Retreat, Hyderabad',
+  address: 'Radial Rd 30, Vattinagulapally, Hyderabad, Telangana 500075',
+  registrationUrl:
+    'https://forms.zohopublic.in/suhaskiranizoho1/form/PharmaDSCollectiveSecondEventRegistration/formperma/owwM2aV0xNSy1TZid_YrQ6LIJp0pD5WXNACB4ctYow0',
+  agenda: [
+    {
+      time: '2:00 - 2:15 PM',
+      title: 'Welcome & PharmaDS Collective Introduction',
+      note: 'Setting the stage for an impactful evening',
+    },
+    {
+      time: '2:15 - 2:45 PM',
+      title: 'TED-Style Lightning Talks',
+      note: '3 speakers x 8 minutes each. Bold ideas. Fresh perspectives.',
+    },
+    { time: '2:45 - 3:15 PM', title: 'Keynote Speaker', note: "A deeper dive into what's next" },
+    {
+      time: '3:15 - 3:45 PM',
+      title: 'Behind the Code',
+      note: 'Stories from the people who build solutions',
+    },
+    {
+      time: '3:45 - 4:15 PM',
+      title: 'Cross-Industry Pollination',
+      note: 'Ideas beyond boundaries',
+    },
+    {
+      time: '4:15 - 4:45 PM',
+      title: 'Panel Discussion',
+      note: 'Multiple perspectives. Shared purpose.',
+    },
+    {
+      time: '4:45 - 5:15 PM',
+      title: 'Future Plans for PharmaDS Collective',
+      note: 'Our roadmap. Your role.',
+    },
+    {
+      time: '5:15 - 6:00 PM',
+      title: 'Networking Session',
+      note: 'Conversations. Collaborations. Possibilities.',
+    },
+  ],
+  poster: {
+    src: '/img/events/session-2/poster.jpg',
+    caption: 'Second Conference 2026 programme',
+    alt: 'Event poster for the PharmaDS Collective Second Conference 2026, listing the date, venue and full agenda.',
+    width: 1024,
+    height: 1536,
+  },
+  founders: [],
+  speakers: [],
+  photos: [],
+};
+
 /** Newest first. */
-export const EVENTS: PdcEvent[] = [SESSION_1];
+export const EVENTS: PdcEvent[] = [SESSION_2, SESSION_1];
 
 export function findEvent(id: string | null): PdcEvent | undefined {
   return EVENTS.find((event) => event.id === id);
@@ -153,6 +249,13 @@ export function hasHappened(event: PdcEvent, now: Date = new Date()): boolean {
 
 export function pastEvents(now: Date = new Date()): PdcEvent[] {
   return EVENTS.filter((event) => hasHappened(event, now));
+}
+
+/** Soonest first, so the next session leads the list. */
+export function upcomingEvents(now: Date = new Date()): PdcEvent[] {
+  return EVENTS.filter((event) => !hasHappened(event, now)).sort((a, b) =>
+    a.date.localeCompare(b.date),
+  );
 }
 
 /** Groups past events by year, newest year first, for the archive page. */

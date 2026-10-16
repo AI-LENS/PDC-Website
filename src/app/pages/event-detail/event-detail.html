@@ -7,7 +7,13 @@
 
       <div [class]="isPast ? 'space-y-12' : 'space-y-12 lg:col-span-2'">
         <div>
-          <h2>About event</h2>
+          @if (event.theme) {
+            <p class="text-xs font-semibold uppercase tracking-wider text-teal-700">
+              Theme &middot; {{ event.theme }}
+            </p>
+          }
+
+          <h2 [class.mt-2]="event.theme">About event</h2>
           <p class="mt-4">{{ event.description }}</p>
 
           <div class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -16,13 +22,38 @@
               <p class="mt-1 text-sm">
                 <time [attr.datetime]="event.date">{{ event.dateLabel }}</time>
               </p>
+              @if (event.timeLabel) {
+                <p class="mt-1 text-sm">{{ event.timeLabel }}</p>
+              }
             </div>
             <div class="rounded-card border border-hairline bg-surface-tint p-5">
               <h3 class="text-base">Event location</h3>
               <p class="mt-1 text-sm">{{ event.venue }}</p>
+              @if (event.address) {
+                <p class="mt-1 text-sm text-ink-soft">{{ event.address }}</p>
+              }
             </div>
           </div>
         </div>
+
+        @if (event.agenda?.length) {
+          <div>
+            <h2>Agenda</h2>
+            <ul class="mt-6 divide-y divide-hairline border-t border-hairline">
+              @for (slot of event.agenda; track slot.time) {
+                <li class="flex flex-col gap-2 py-4 sm:flex-row sm:gap-8">
+                  <span class="w-36 shrink-0 text-sm font-semibold text-brand-700">{{ slot.time }}</span>
+                  <div>
+                    <h3 class="text-base">{{ slot.title }}</h3>
+                    @if (slot.note) {
+                      <p class="mt-0.5 text-sm text-ink-soft">{{ slot.note }}</p>
+                    }
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+        }
 
         @if (event.speakers.length) {
           <div>
@@ -72,41 +103,55 @@
             </a>
           </div>
         }
+
+        @if (event.poster; as poster) {
+          <div>
+            <h2>Event poster</h2>
+            <figure class="mt-6 overflow-hidden rounded-card border border-hairline bg-surface shadow-card">
+              <img [src]="poster.src" [alt]="poster.alt"
+                   [width]="poster.width" [height]="poster.height"
+                   loading="lazy" decoding="async"
+                   class="mx-auto block w-full max-w-lg" />
+              <figcaption class="px-4 py-3 text-xs text-ink-soft">{{ poster.caption }}</figcaption>
+            </figure>
+          </div>
+        }
       </div>
 
       @if (!isPast) {
-        <!-- Registration, shown only while the session is still ahead of us. -->
+        <!-- Registration, shown only while the session is still ahead of us.
+             Signups are collected by the external form, never on this page. -->
         <aside class="lg:col-span-1">
-          <form class="sticky top-28 space-y-4 rounded-band border border-hairline bg-surface-tint p-7"
-                (submit)="$event.preventDefault()">
+          <div class="sticky top-28 space-y-5 rounded-band border border-hairline bg-surface-tint p-7">
             <h2 class="text-2xl">Registration</h2>
 
-            @for (field of registrationFields; track field.name) {
-              <label class="block">
-                <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-soft">{{ field.label }}</span>
-                @if (field.type === 'select') {
-                  <select [name]="field.name"
-                          class="w-full rounded-lg border border-hairline bg-surface px-4 py-2.5 text-sm
-                                 focus:border-teal-500 focus:outline-none">
-                    <option value="">Select an option</option>
-                  </select>
-                } @else {
-                  <input [type]="field.type" [name]="field.name"
-                         class="w-full rounded-lg border border-hairline bg-surface px-4 py-2.5 text-sm
-                                focus:border-teal-500 focus:outline-none" />
-                }
-              </label>
+            <dl class="space-y-3 text-sm">
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-ink-soft">When</dt>
+                <dd class="mt-0.5">
+                  <time [attr.datetime]="event.date">{{ event.dateLabel }}</time>
+                  @if (event.timeLabel) {
+                    <span>, {{ event.timeLabel }}</span>
+                  }
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-ink-soft">Where</dt>
+                <dd class="mt-0.5">{{ event.venue }}</dd>
+              </div>
+            </dl>
+
+            @if (event.registrationUrl) {
+              <a [href]="event.registrationUrl" target="_blank" rel="noopener noreferrer"
+                 class="block rounded-pill bg-brand-700 px-6 py-3 text-center text-sm font-semibold
+                        text-white transition-colors hover:bg-brand-800">
+                Register now
+              </a>
+              <p class="text-xs text-ink-soft">Registration opens in a new tab.</p>
+            } @else {
+              <p class="text-sm text-ink-soft">Registration details coming soon.</p>
             }
-
-            <label class="flex items-start gap-2 pt-1">
-              <input type="checkbox" class="mt-1" />
-              <span class="text-xs text-ink-soft">I agree to the terms and conditions.</span>
-            </label>
-
-            <button type="submit"
-                    class="w-full rounded-pill bg-brand-700 px-6 py-3 text-sm font-semibold text-white
-                           transition-colors hover:bg-brand-800">Register</button>
-          </form>
+          </div>
         </aside>
       }
     </div>

@@ -15,47 +15,62 @@ interface Person {
   templateUrl: './team.html',
 })
 export class Team {
-  /* Founding members and their photos are taken from the launch poster,
-     in the same left-to-right order. Bios are placeholders. */
+  /* Members, offices and photos are taken from the "Meet the Forum Members"
+     poster, in the same numbered order. Bios are placeholders. */
   protected readonly groups: { title: string; people: Person[] }[] = [
     {
-      title: 'Founding members',
+      title: 'Executive committee',
       people: [
         {
-          name: 'Ashwini Mathur',
-          role: 'Founding member',
-          photo: 'img/team/ashwini-mathur.png',
-          bio: 'Short bio placeholder.',
-        },
-        {
-          name: 'Ajay Daparthi',
-          role: 'Founding member',
-          photo: 'img/team/ajay-daparthi.png',
-          bio: 'Short bio placeholder.',
-        },
-        {
-          name: 'Suhas Kirani',
-          role: 'Founding member',
+          name: 'Suhas Kirani Ravindra',
+          role: 'President',
           photo: 'img/team/suhas-kirani.png',
           bio: 'Short bio placeholder.',
         },
         {
+          name: 'Archana Subramanya',
+          role: 'Vice President',
+          photo: 'img/team/archana-subramanya.png',
+          bio: 'Short bio placeholder.',
+        },
+        {
+          name: 'Ajay Daparthi',
+          role: 'Secretary',
+          photo: 'img/team/ajay-daparthi.png',
+          bio: 'Short bio placeholder.',
+        },
+        {
           name: 'Abhijit Roy',
-          role: 'Founding member',
+          role: 'Treasurer',
           photo: 'img/team/abhijit-roy.png',
+          bio: 'Short bio placeholder.',
+        },
+        {
+          name: 'Ashwini Mathur',
+          role: 'Advisor',
+          photo: 'img/team/ashwini-mathur.png',
+          bio: 'Short bio placeholder.',
+        },
+        {
+          name: 'Chaitanya Repaka',
+          role: 'Admin Committee Head',
+          photo: 'img/team/chaitanya-repaka.png',
+          bio: 'Short bio placeholder.',
+        },
+        {
+          name: 'Roshan Stephen',
+          role: 'Communication Head',
+          photo: 'img/team/roshan-stephen.png',
+          bio: 'Short bio placeholder.',
+        },
+        {
+          name: 'Sneha Uttuwar',
+          role: 'Events Committee Head',
+          photo: 'img/team/sneha-uttuwar.png',
           bio: 'Short bio placeholder.',
         },
       ],
     },
-    // {
-    //   title: 'Executive committee',
-    //   people: Array.from({ length: 4 }, () => ({
-    //     name: 'Name placeholder',
-    //     role: 'Role placeholder',
-    //     photo: null,
-    //     bio: 'Short bio placeholder.',
-    //   })),
-    // },
     // {
     //   title: 'Volunteers',
     //   people: Array.from({ length: 8 }, () => ({

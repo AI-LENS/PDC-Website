@@ -45,3 +45,6 @@ Thumbs.db
 
 # Playwright MCP artifacts
 .playwright-mcp/
+
+# local drop folder for source images
+images/

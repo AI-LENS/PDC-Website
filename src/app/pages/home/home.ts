@@ -1,8 +1,9 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { EVENTS, pastEvents } from '../../data/events';
+import { EVENTS, pastEvents, upcomingEvents as upcoming } from '../../data/events';
 
 interface EventCard {
+  id?: string;
   name: string;
   date: string;
   venue: string;
@@ -25,29 +26,29 @@ interface TimelineEntry {
   templateUrl: './home.html',
 })
 export class Home {
-  /* PLACEHOLDER DATA - no upcoming session is scheduled yet. Replace with
-     real cards when the next session is announced. */
-  protected readonly upcomingEvents: EventCard[] = Array.from({ length: 3 }, () => ({
-    name: 'Event title placeholder',
-    date: 'Date placeholder',
-    venue: 'Venue placeholder',
-    topic: 'Short description of the session topic goes here.',
+  protected readonly upcomingEvents: EventCard[] = upcoming().map((event) => ({
+    id: event.id,
+    name: event.title,
+    date: event.dateLabel,
+    venue: event.venue,
+    topic: event.theme ?? event.summary,
   }));
 
-  /** Sessions that have run, followed by placeholders for the ones to come. */
+  /** Every session, newest first. */
   protected readonly timeline: TimelineEntry[] = [
-    ...pastEvents().map((event) => ({
+    ...upcoming().map((event) => ({
       month: event.month,
       day: event.day,
       title: event.title,
       description: event.summary,
       id: event.id,
     })),
-    ...Array.from({ length: 3 }, () => ({
-      month: 'Mon',
-      day: '00',
-      title: 'Event title placeholder',
-      description: 'One or two lines describing what happened at this session.',
+    ...pastEvents().map((event) => ({
+      month: event.month,
+      day: event.day,
+      title: event.title,
+      description: event.summary,
+      id: event.id,
     })),
   ];
 

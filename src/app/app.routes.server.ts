@@ -5,7 +5,7 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
  * enumerated automatically, so list every id that should exist as a real file.
  * Add to this list when a new event detail page is published.
  */
-const EVENT_IDS = ['1'];
+const EVENT_IDS = ['1', '2'];
 
 export const serverRoutes: ServerRoute[] = [
   {

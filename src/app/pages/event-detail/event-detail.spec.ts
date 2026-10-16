@@ -65,4 +65,44 @@ describe('EventDetail', () => {
 
     expect(text).toContain('not found');
   });
+
+  describe('an upcoming event', () => {
+    it('renders the session details', async () => {
+      const fixture = await renderWithId('2');
+      const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+
+      expect(text).toContain('Second Conference 2026');
+      expect(text).toContain('31 October 2026');
+      expect(text).toContain('2:00 PM - 6:00 PM');
+      expect(text).toContain('Beyond the Code');
+      expect(text).toContain('Hyderabad');
+    });
+
+    it('renders every agenda slot', async () => {
+      const fixture = await renderWithId('2');
+      const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+
+      expect(text).toContain('TED-Style Lightning Talks');
+      expect(text).toContain('Keynote Speaker');
+      expect(text).toContain('Networking Session');
+      expect(text).toContain('5:15 - 6:00 PM');
+    });
+
+    it('links registration to the external form in a new tab', async () => {
+      const fixture = await renderWithId('2');
+      const root = fixture.nativeElement as HTMLElement;
+      const link = root.querySelector<HTMLAnchorElement>('a[href*="forms.zohopublic.in"]');
+
+      expect(link).not.toBeNull();
+      expect(link!.getAttribute('target')).toBe('_blank');
+      // rel must carry noopener, or the external page gets a handle on ours
+      expect(link!.getAttribute('rel')).toContain('noopener');
+    });
+
+    it('does not render the local registration form', async () => {
+      const fixture = await renderWithId('2');
+
+      expect((fixture.nativeElement as HTMLElement).querySelector('form')).toBeNull();
+    });
+  });
 });
