@@ -27,6 +27,7 @@ export class Header {
       label: 'EVENTS',
       children: [
         { label: 'Upcoming events', path: '/events' },
+        { label: 'Webinar registration', path: '/webinar-registration' },
         { label: 'Past events', path: '/past-events' },
         { label: 'Events calendar', path: '/event-calendar' },
         { label: 'Sponsorship', path: '/sponsorship' },

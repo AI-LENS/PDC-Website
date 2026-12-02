@@ -3,6 +3,7 @@ import { Home } from './pages/home/home';
 import { About } from './pages/about/about';
 import { Team } from './pages/team/team';
 import { Gallery } from './pages/gallery/gallery';
+import { Webinar } from './pages/webinar/webinar';
 import { Events } from './pages/events/events';
 import { PastEvents } from './pages/past-events/past-events';
 import { EventCalendar } from './pages/event-calendar/event-calendar';
@@ -24,6 +25,8 @@ export const routes: Routes = [
   { path: 'about', component: About },
   { path: 'team', component: Team },
   { path: 'events', component: Events },
+  { path: 'webinar-registration', component: Webinar, title: 'Beyond Models webinar | PharmaDS Collective' },
+  { path: 'webinar', redirectTo: 'webinar-registration', pathMatch: 'full' },
   { path: 'events/:id', component: EventDetail },
   { path: 'past-events', component: PastEvents },
   { path: 'event-calendar', component: EventCalendar },

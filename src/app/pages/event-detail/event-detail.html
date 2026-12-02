@@ -141,7 +141,12 @@
               </div>
             </dl>
 
-            @if (event.registrationUrl) {
+            @if (event.registrationPath) {
+              <a [routerLink]="event.registrationPath"
+                 class="block rounded-pill bg-brand-700 px-6 py-3 text-center text-sm font-semibold text-white hover:bg-brand-800">
+                Webinar registration
+              </a>
+            } @else if (event.registrationUrl) {
               <a [href]="event.registrationUrl" target="_blank" rel="noopener noreferrer"
                  class="block rounded-pill bg-brand-700 px-6 py-3 text-center text-sm font-semibold
                         text-white transition-colors hover:bg-brand-800">

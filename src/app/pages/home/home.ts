@@ -4,6 +4,7 @@ import { EVENTS, pastEvents, upcomingEvents as upcoming } from '../../data/event
 
 interface EventCard {
   id?: string;
+  registrationPath?: string;
   name: string;
   date: string;
   venue: string;
@@ -28,6 +29,7 @@ interface TimelineEntry {
 export class Home {
   protected readonly upcomingEvents: EventCard[] = upcoming().map((event) => ({
     id: event.id,
+    registrationPath: event.registrationPath,
     name: event.title,
     date: event.dateLabel,
     venue: event.venue,

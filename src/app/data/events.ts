@@ -69,6 +69,10 @@ export interface PdcEvent {
   address?: string;
   /** External registration form. Only offered while the event is upcoming. */
   registrationUrl?: string;
+  /** Dedicated registration information page on this site. */
+  registrationPath?: string;
+  /** ISO timestamp with timezone for sessions with a confirmed end time. */
+  endsAt?: string;
   agenda?: AgendaSlot[];
   poster?: EventPhoto;
 }
@@ -235,16 +239,46 @@ const SESSION_2: PdcEvent = {
   photos: [],
 };
 
+/** Details confirmed by the webinar poster shared on 1 December 2026. */
+export const WEBINAR: PdcEvent = {
+  id: 'beyond-models',
+  date: '2026-12-10',
+  dateLabel: '10 December 2026',
+  day: '10',
+  month: 'Dec',
+  year: 2026,
+  title: 'Beyond Models: Agentic AI, Synthetic Data and Automated Research Systems',
+  summary: 'A virtual webinar with Dr. Ramasuri Narayanam, featuring live demonstrations of synthetic data generation, research automation and AI evaluation.',
+  description: 'Explore how next-generation AI systems are evolving from standalone models into autonomous, trustworthy research ecosystems. This virtual webinar includes live demonstrations of synthetic data generation, an automated research pipeline, AI evaluation metrics and LLM-as-a-Judge systems.',
+  venue: 'Online webinar',
+  timeLabel: '9:30 AM – 11:00 AM IST',
+  endsAt: '2026-12-10T11:00:00+05:30',
+  registrationPath: '/webinar-registration',
+  speakers: [{
+    name: 'Dr. Ramasuri Narayanam',
+    role: 'Senior Research Scientist-2, Adobe Research India',
+  }],
+  founders: [],
+  photos: [],
+  poster: {
+    src: '/img/events/beyond-models/poster.jpeg',
+    caption: 'Beyond Models webinar programme',
+    alt: 'PharmaDS Collective Beyond Models virtual webinar with Dr. Ramasuri Narayanam on 10 December 2026, 9:30 AM to 11:00 AM IST, featuring live demonstrations.',
+    width: 1600,
+    height: 1596,
+  },
+};
+
 /** Newest first. */
-export const EVENTS: PdcEvent[] = [SESSION_2, SESSION_1];
+export const EVENTS: PdcEvent[] = [WEBINAR, SESSION_2, SESSION_1];
 
 export function findEvent(id: string | null): PdcEvent | undefined {
   return EVENTS.find((event) => event.id === id);
 }
 
-/** True once the event date has passed, so past events can drop registration. */
+/** Use the confirmed end time when available; legacy events use their date. */
 export function hasHappened(event: PdcEvent, now: Date = new Date()): boolean {
-  return new Date(event.date) < now;
+  return event.endsAt ? new Date(event.endsAt) <= now : new Date(event.date) < now;
 }
 
 export function pastEvents(now: Date = new Date()): PdcEvent[] {

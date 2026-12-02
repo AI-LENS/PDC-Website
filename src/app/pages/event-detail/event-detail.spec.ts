@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { EventDetail } from './event-detail';
+import { afterEach, beforeEach, vi } from 'vitest';
 
 /** Builds the component with :id resolved to the given value. */
 async function renderWithId(id: string): Promise<ComponentFixture<EventDetail>> {
@@ -67,6 +68,13 @@ describe('EventDetail', () => {
   });
 
   describe('an upcoming event', () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-10-01T00:00:00Z'));
+    });
+
+    afterEach(() => vi.useRealTimers());
+
     it('renders the session details', async () => {
       const fixture = await renderWithId('2');
       const text = (fixture.nativeElement as HTMLElement).textContent ?? '';

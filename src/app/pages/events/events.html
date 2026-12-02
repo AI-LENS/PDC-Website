@@ -22,9 +22,9 @@
           </p>
         </div>
 
-        <a [routerLink]="['/events', event.id]"
+        <a [routerLink]="event.registrationPath || ['/events', event.id]"
            class="shrink-0 rounded-pill bg-brand-700 px-6 py-3 text-center text-sm font-semibold text-white
-                  transition-colors hover:bg-brand-800">Know more</a>
+                  transition-colors hover:bg-brand-800">{{ event.registrationPath ? 'Webinar details' : 'Know more' }}</a>
       </article>
     } @empty {
       <p class="text-sm text-ink-soft">

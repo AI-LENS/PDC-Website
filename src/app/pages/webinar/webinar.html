@@ -1,0 +1,107 @@
+<section class="border-b border-hairline bg-surface-tint">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <a routerLink="/events" class="text-sm font-semibold text-link-600 hover:underline">All upcoming events</a>
+    <div class="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
+      <span class="rounded-pill bg-brand-700 px-4 py-1.5 text-white">Virtual webinar</span>
+      <span class="rounded-pill border border-accent-200 bg-accent-50 px-4 py-1.5 text-accent-800">Live demonstrations</span>
+    </div>
+    <h1 class="mt-6 max-w-5xl text-3xl leading-tight sm:text-4xl lg:text-5xl">{{ webinar.title }}</h1>
+    <p class="mt-6 max-w-3xl text-base sm:text-lg">
+      Explore how next-generation AI systems are evolving from standalone models into autonomous, trustworthy research ecosystems.
+    </p>
+    <p class="mt-6 font-semibold text-brand-700">
+      <time datetime="2026-12-10T09:30:00+05:30">{{ webinar.dateLabel }}</time>
+      <span class="mx-2" aria-hidden="true">&middot;</span>
+      {{ webinar.timeLabel }}
+    </p>
+  </div>
+</section>
+
+<section class="mx-auto grid max-w-7xl items-start gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:px-8 lg:py-16">
+  <aside class="rounded-band border border-hairline bg-surface-tint p-6 sm:p-8 lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1" aria-labelledby="registration-heading">
+    <h2 id="registration-heading" class="text-2xl">Webinar registration</h2>
+    <dl class="mt-6 space-y-4 text-sm">
+      <div>
+        <dt class="font-semibold text-brand-700">Date</dt>
+        <dd class="mt-1">{{ webinar.dateLabel }}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-brand-700">Time</dt>
+        <dd class="mt-1">{{ webinar.timeLabel }}</dd>
+        <dd class="mt-1 text-ink-soft">India Standard Time (UTC+05:30) &middot; 90 minutes</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-brand-700">Format</dt>
+        <dd class="mt-1">{{ webinar.venue }}</dd>
+      </div>
+    </dl>
+    <div class="mt-6 border-t border-hairline pt-6">
+      @if (isPast) {
+        <p class="font-semibold text-brand-700">Registration closed</p>
+        <p class="mt-2 text-sm">This webinar has ended. Explore our events for more sessions from the collective.</p>
+        <a routerLink="/events" class="mt-4 inline-block text-sm font-semibold hover:underline">Browse events</a>
+      } @else if (webinar.registrationUrl) {
+        <a data-registration [href]="webinar.registrationUrl" target="_blank" rel="noopener noreferrer"
+           class="block rounded-pill bg-brand-700 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-800">
+          Register for the webinar
+        </a>
+        <p class="mt-3 text-sm">Complete your registration in the form that opens in a new tab.</p>
+      } @else {
+        <p class="rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-center text-sm font-semibold text-teal-900">Registration opens soon</p>
+        <p class="mt-3 text-sm">The registration link will be available on this page. Please check back for updates.</p>
+      }
+    </div>
+  </aside>
+
+  <div class="min-w-0 space-y-12 lg:col-start-1 lg:row-start-1">
+    <section aria-labelledby="speaker-heading">
+      <h2 id="speaker-heading">Meet the speaker</h2>
+      @for (speaker of webinar.speakers; track speaker.name) {
+        <div class="mt-6 border-l-4 border-accent-600 pl-6">
+          <h3>{{ speaker.name }}</h3>
+          <p class="mt-2">{{ speaker.role }}</p>
+          <p class="mt-3 text-sm font-semibold text-accent-800">150+ publications &middot; 50+ patents</p>
+          <p class="mt-2 text-sm">ACM Distinguished Speaker &middot; IEEE Senior Member</p>
+        </div>
+      }
+    </section>
+
+    <section aria-labelledby="demonstrations-heading">
+      <h2 id="demonstrations-heading">See the systems in action</h2>
+      <p class="mt-4">The session includes live demonstrations across four areas:</p>
+      <ul class="mt-5 list-disc space-y-3 pl-5 marker:text-accent-700">
+        <li>Synthetic data generation</li>
+        <li>Automated research pipeline</li>
+        <li>AI evaluation metrics</li>
+        <li>LLM-as-a-Judge systems</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="takeaways-heading">
+      <h2 id="takeaways-heading">What you’ll take away</h2>
+      <ul class="mt-5 list-disc space-y-3 pl-5 marker:text-accent-700">
+        <li>Synthetic data for innovation</li>
+        <li>AI-driven research automation</li>
+        <li>Evaluating trustworthy AI</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="audience-heading">
+      <h2 id="audience-heading">Who should attend?</h2>
+      <p class="mt-4">Data scientists, biostatisticians, clinical programmers, AI practitioners and analytics leaders.</p>
+    </section>
+
+    @if (webinar.poster; as poster) {
+      <section aria-labelledby="poster-heading">
+        <h2 id="poster-heading">Webinar programme</h2>
+        <figure class="mt-6">
+          <a [href]="poster.src" target="_blank" rel="noopener noreferrer" aria-label="View the webinar poster in a new tab">
+            <img [src]="poster.src" [alt]="poster.alt" [width]="poster.width" [height]="poster.height"
+                 loading="lazy" decoding="async" class="w-full rounded-card border border-hairline" />
+          </a>
+          <figcaption class="mt-3 text-sm text-ink-soft">{{ poster.caption }}. Select the poster to view it full size.</figcaption>
+        </figure>
+      </section>
+    }
+  </div>
+</section>

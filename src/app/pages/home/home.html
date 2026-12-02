@@ -96,9 +96,9 @@
               <p class="mt-1 text-xs font-medium uppercase tracking-wider text-ink-soft">{{ event.venue }}</p>
               <p class="mt-3 flex-1 text-sm">{{ event.topic }}</p>
               @if (event.id) {
-                <a [routerLink]="['/events', event.id]"
+                <a [routerLink]="event.registrationPath || ['/events', event.id]"
                    class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-link-600 hover:text-link-700">
-                  Know more
+                  {{ event.registrationPath ? 'Webinar details' : 'Know more' }}
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
