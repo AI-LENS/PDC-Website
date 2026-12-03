@@ -10,7 +10,7 @@
       Explore how next-generation AI systems are evolving from standalone models into autonomous, trustworthy research ecosystems.
     </p>
     <p class="mt-6 font-semibold text-brand-700">
-      <time datetime="2026-12-10T09:30:00+05:30">{{ webinar.dateLabel }}</time>
+      <time [attr.datetime]="webinar.date">{{ webinar.dateLabel }}</time>
       <span class="mx-2" aria-hidden="true">&middot;</span>
       {{ webinar.timeLabel }}
     </p>

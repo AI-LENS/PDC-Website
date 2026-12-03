@@ -242,9 +242,9 @@ const SESSION_2: PdcEvent = {
 /** Details confirmed by the webinar poster shared on 1 December 2026. */
 export const WEBINAR: PdcEvent = {
   id: 'beyond-models',
-  date: '2026-12-10',
-  dateLabel: '10 December 2026',
-  day: '10',
+  date: '2026-12-17',
+  dateLabel: '17 December 2026',
+  day: '17',
   month: 'Dec',
   year: 2026,
   title: 'Beyond Models: Agentic AI, Synthetic Data and Automated Research Systems',
@@ -252,7 +252,7 @@ export const WEBINAR: PdcEvent = {
   description: 'Explore how next-generation AI systems are evolving from standalone models into autonomous, trustworthy research ecosystems. This live online session includes live demonstrations of synthetic data generation, an automated research pipeline, AI evaluation metrics and LLM-as-a-Judge systems.',
   venue: 'Online via Zoom Meeting',
   timeLabel: '9:30 AM – 11:00 AM IST',
-  endsAt: '2026-12-10T11:00:00+05:30',
+  endsAt: '2026-12-17T11:00:00+05:30',
   registrationPath: '/webinar-registration',
   registrationUrl: 'https://us06web.zoom.us/meeting/register/Um33E5CTTkmy649sa5kEgw',
   speakers: [{
@@ -261,13 +261,6 @@ export const WEBINAR: PdcEvent = {
   }],
   founders: [],
   photos: [],
-  poster: {
-    src: '/img/events/beyond-models/poster.jpeg',
-    caption: 'Beyond Models webinar programme',
-    alt: 'PharmaDS Collective Beyond Models virtual webinar with Dr. Ramasuri Narayanam on 10 December 2026, 9:30 AM to 11:00 AM IST, featuring live demonstrations.',
-    width: 1600,
-    height: 1596,
-  },
 };
 
 /** Newest first. */

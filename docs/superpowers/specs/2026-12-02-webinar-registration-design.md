@@ -13,3 +13,7 @@ Validation: test pending, configured and ended registration states, event discov
 ## Registration activated — 3 December 2026
 
 At the user’s request, created a normal Zoom meeting for the same session and schedule with required registration and automatic approval. Zoom saves first name, last name and email; the host can manage them under Registration → View registrants. Registration closes after the meeting date. The public form was verified in the browser. The website now links to the Zoom registration form at https://us06web.zoom.us/meeting/register/Um33E5CTTkmy649sa5kEgw and identifies the format as a Zoom meeting.
+
+## Rescheduled — 3 December 2026
+
+The user moved the session to 17 December 2026, keeping 9:30–11:00 AM IST. Updated the existing Zoom meeting and verified the public registration form; its registration URL is unchanged. Updated the shared website event date and end timestamp and bound the semantic date to shared event data. The original poster is retained as a source asset but no longer displayed because it advertises the superseded 10 December date.

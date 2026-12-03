@@ -30,7 +30,8 @@ describe('Webinar registration', () => {
   it('shows the confirmed schedule and speaker while registration is pending', async () => {
     delete WEBINAR.registrationUrl;
     const root = await render();
-    expect(root.textContent).toContain('10 December 2026');
+    expect(root.textContent).toContain('17 December 2026');
+    expect(root.querySelector('time')?.getAttribute('datetime')).toBe('2026-12-17');
     expect(root.textContent).toContain('9:30 AM – 11:00 AM IST');
     expect(root.textContent).toContain('Dr. Ramasuri Narayanam');
     expect(root.textContent).toContain('Registration opens soon');
@@ -49,16 +50,16 @@ describe('Webinar registration', () => {
 
   it('closes registration after the session even when a form URL exists', async () => {
     WEBINAR.registrationUrl = 'https://example.org/webinar-registration';
-    vi.setSystemTime(new Date('2026-12-10T05:30:00Z'));
+    vi.setSystemTime(new Date('2026-12-17T05:30:00Z'));
     const root = await render();
     expect(root.textContent).toContain('Registration closed');
     expect(root.querySelector('a[data-registration]')).toBeNull();
   });
 
   it('keeps the webinar discoverable until its scheduled end in IST', () => {
-    const during = new Date('2026-12-10T05:00:00Z');
+    const during = new Date('2026-12-17T05:00:00Z');
     expect(hasHappened(WEBINAR, during)).toBe(false);
     expect(upcomingEvents(during)).toContain(WEBINAR);
-    expect(hasHappened(WEBINAR, new Date('2026-12-10T05:30:00Z'))).toBe(true);
+    expect(hasHappened(WEBINAR, new Date('2026-12-17T05:30:00Z'))).toBe(true);
   });
 });
