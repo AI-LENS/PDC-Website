@@ -15,17 +15,20 @@ async function render() {
 }
 
 describe('Webinar registration', () => {
+  const originalRegistrationUrl = WEBINAR.registrationUrl;
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-12-02T08:00:00Z'));
   });
 
   afterEach(() => {
-    delete WEBINAR.registrationUrl;
+    if (originalRegistrationUrl) WEBINAR.registrationUrl = originalRegistrationUrl;
+    else delete WEBINAR.registrationUrl;
     vi.useRealTimers();
   });
 
   it('shows the confirmed schedule and speaker while registration is pending', async () => {
+    delete WEBINAR.registrationUrl;
     const root = await render();
     expect(root.textContent).toContain('10 December 2026');
     expect(root.textContent).toContain('9:30 AM – 11:00 AM IST');
@@ -36,10 +39,9 @@ describe('Webinar registration', () => {
   });
 
   it('opens the configured registration form rather than collecting data locally', async () => {
-    WEBINAR.registrationUrl = 'https://example.org/webinar-registration';
     const root = await render();
     const link = root.querySelector<HTMLAnchorElement>('a[data-registration]');
-    expect(link?.href).toBe(WEBINAR.registrationUrl);
+    expect(link?.href).toBe('https://us06web.zoom.us/meeting/register/Um33E5CTTkmy649sa5kEgw');
     expect(link?.target).toBe('_blank');
     expect(link?.rel).toContain('noopener');
     expect(root.textContent).not.toContain('Registration opens soon');

@@ -9,3 +9,7 @@ Keep a single event record shared by the homepage, upcoming events, calendar and
 Continue the site's external registration pattern. A hosted form preserves the static deployment and collects registrations durably. A new local form would need a separately configured backend and is outside this change. The other chat has no registration URL: show “Registration opens soon” unless one is supplied. Never reuse the old conference form or claim a registration succeeded. Once the session ends, close registration. Use the confirmed end time with IST offset rather than midnight on the event date.
 
 Validation: test pending, configured and ended registration states, event discovery and same-day timing; run the existing suite, production build and mobile/desktop browser checks. The existing conference registration test assumes October 2026 is still in the future; give that test an explicit clock.
+
+## Registration activated — 3 December 2026
+
+At the user’s request, created a normal Zoom meeting for the same session and schedule with required registration and automatic approval. Zoom saves first name, last name and email; the host can manage them under Registration → View registrants. Registration closes after the meeting date. The public form was verified in the browser. The website now links to the Zoom registration form at https://us06web.zoom.us/meeting/register/Um33E5CTTkmy649sa5kEgw and identifies the format as a Zoom meeting.
